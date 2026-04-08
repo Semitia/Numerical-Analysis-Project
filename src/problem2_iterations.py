@@ -23,7 +23,7 @@ def run_phi1(x0: float) -> MethodResult:
         phi=phi1_problem2,
         func=f1,
         x0=x0,
-        tolerance=1e-10,
+        tolerance=5e-4,
         max_iterations=100,
         method_name="phi1_fixed_point",
     )
@@ -34,7 +34,7 @@ def run_phi2(x0: float) -> MethodResult:
         phi=phi2_problem2,
         func=f1,
         x0=x0,
-        tolerance=1e-12,
+        tolerance=5e-4,
         max_iterations=50,
         method_name="phi2_newton",
     )
@@ -45,7 +45,7 @@ def run_secant(x0: float, x1: float) -> MethodResult:
         func=f1,
         x0=x0,
         x1=x1,
-        tolerance=1e-12,
+        tolerance=5e-4,
         max_iterations=50,
         method_name="phi3_secant",
     )
@@ -58,10 +58,12 @@ def run(output_dir: str = "outputs") -> dict[str, object]:
         "phi2_newton": run_phi2(0.0),
         "phi3_secant": run_secant(0.0, 0.1),
     }
-
+    
+    # 迭代法求解
     for name, result in single_runs.items():
         write_history_csv(result, f"{output_dir}/{name}_history.csv")
 
+    # 判断收敛域
     scan_phi1 = scan_single_start_convergence(run_phi1, -2.0, 2.0, 401, TARGET_ROOT)
     scan_phi2 = scan_single_start_convergence(run_phi2, -2.0, 2.0, 401, TARGET_ROOT)
     scan_phi3 = scan_secant_convergence(run_secant, -2.0, 2.0, 401, 0.1, TARGET_ROOT)
