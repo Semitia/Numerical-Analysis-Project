@@ -24,7 +24,7 @@ def run_newton_multiple(x0: float) -> MethodResult:
         phi=phi1_problem4,
         func=f2,
         x0=x0,
-        tolerance=1e-12,
+        tolerance=5e-4,
         max_iterations=80,
         method_name="problem4_newton",
     )
@@ -35,7 +35,7 @@ def run_secant_multiple(x0: float, x1: float) -> MethodResult:
         func=f2,
         x0=x0,
         x1=x1,
-        tolerance=1e-12,
+        tolerance=5e-4,
         max_iterations=80,
         method_name="problem4_secant",
     )
