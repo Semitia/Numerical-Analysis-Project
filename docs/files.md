@@ -724,6 +724,10 @@ conda run --no-capture-output -n csm python src\problem1_bisection.py
 4. 结论
 5. 程序与结果文件说明
 
+当前版本补充说明：
+1. 已将报告中的迭代历史表和汇总表统一整理为 Markdown 表格，便于直接渲染与提交。
+2. 已补充问题一与问题四中“相同容差下显示结果不同”的数值解释，避免把正常的舍入差异误判为程序错误。
+
 ## 4.3 [files.md](/d:/STUDY/Numerical_Analysis/Project/docs/files.md)
 
 当前文档，作为项目手册和接口说明使用。
